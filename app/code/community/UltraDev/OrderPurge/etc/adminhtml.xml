@@ -1,0 +1,30 @@
+<?xml version="1.0"?>
+<config>
+    <menu>
+        <sales>
+            <children>
+                <ultradev_orderpurge translate="title" module="ultradev_orderpurge">
+                    <title>Excluir Pedidos (UltraDev)</title>
+                    <action>adminhtml/ultradev_orderpurge</action>
+                    <sort_order>999</sort_order>
+                </ultradev_orderpurge>
+            </children>
+        </sales>
+    </menu>
+    <acl>
+        <resources>
+            <admin>
+                <children>
+                    <sales>
+                        <children>
+                            <ultradev_orderpurge translate="title" module="ultradev_orderpurge">
+                                <title>Excluir Pedidos (UltraDev)</title>
+                                <sort_order>999</sort_order>
+                            </ultradev_orderpurge>
+                        </children>
+                    </sales>
+                </children>
+            </admin>
+        </resources>
+    </acl>
+</config>
