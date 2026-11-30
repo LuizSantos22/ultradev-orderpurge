@@ -17,7 +17,7 @@ Enter one or more order numbers (separated by commas, spaces or line breaks) and
 - Bulk deletion (up to 100 orders per run)
 - **Simulate** mode: lists the affected tables and row counts without deleting anything
 - Removes invoices, shipments, credit memos, taxes, transactions, status history, payment, addresses, items, grids and the associated quote
-- Table prefix resolved automatically (e.g. `mghw_`), nothing hardcoded
+- Table prefix resolved automatically (e.g. `abcd_`), nothing hardcoded
 - Missing tables (e.g. `downloadable_*`) are skipped
 - Each order is processed in a transaction, with rollback on error
 - Every deletion is logged to `var/log/ultradev_orderpurge.log`
