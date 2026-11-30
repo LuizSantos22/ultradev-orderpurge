@@ -5,34 +5,34 @@
 ![OpenMage](https://img.shields.io/badge/OpenMage-20.x-orange)
 ![Composer](https://img.shields.io/badge/composer-ultradev%2Forderpurge--openmage-blue)
 
-Exclusão definitiva de pedidos pelo número, em lote, direto no admin do **OpenMage 20.x** (Magento 1).
+Permanently delete orders by number, in bulk, straight from the **OpenMage 20.x** (Magento 1) admin panel.
 
-Informe um ou vários números de pedido (separados por vírgula, espaço ou quebra de linha) e o módulo remove o pedido e todos os registros relacionados, incluindo o carrinho (quote) associado. Antes de apagar, é possível **simular** a operação para ver exatamente o que seria removido.
+Enter one or more order numbers (separated by commas, spaces or line breaks) and the module removes the order and all of its related records, including the associated quote (cart). Before deleting anything, you can **simulate** the operation to see exactly what would be removed.
 
 > [!WARNING]
-> A exclusão é **irreversível**. Faça backup do banco de dados antes de usar.
+> Deletion is **irreversible**. Always back up your database before using this module.
 
-## Recursos
+## Features
 
-- Exclusão em lote (até 100 pedidos por execução)
-- Modo **Simular**: lista as tabelas e a quantidade de linhas afetadas, sem apagar nada
-- Remove faturas, envios, reembolsos, impostos, transações, histórico, pagamento, endereços, itens, grids e o quote associado
-- Prefixo de tabelas resolvido automaticamente (ex.: `mghw_`), sem nada fixo no código
-- Tabelas inexistentes (ex.: `downloadable_*`) são ignoradas
-- Cada pedido roda em transação, com rollback em caso de erro
-- Log de cada exclusão em `var/log/ultradev_orderpurge.log`
-- Acesso restrito a **administradores com acesso total**
+- Bulk deletion (up to 100 orders per run)
+- **Simulate** mode: lists the affected tables and row counts without deleting anything
+- Removes invoices, shipments, credit memos, taxes, transactions, status history, payment, addresses, items, grids and the associated quote
+- Table prefix resolved automatically (e.g. `mghw_`), nothing hardcoded
+- Missing tables (e.g. `downloadable_*`) are skipped
+- Each order is processed in a transaction, with rollback on error
+- Every deletion is logged to `var/log/ultradev_orderpurge.log`
+- Access restricted to **administrators with full access**
 
-## Requisitos
+## Requirements
 
 - OpenMage 20.x
 - PHP >= 8.1
 
-## Instalação
+## Installation
 
 ### Composer
 
-Na raiz da loja:
+From the store root:
 
 ```bash
 composer config repositories.ultradev-orderpurge vcs https://github.com/LuizSantos22/ultradev-orderpurge
@@ -40,7 +40,7 @@ composer require ultradev/orderpurge-openmage:^1.0
 php n98-magerun.phar cache:flush
 ```
 
-Ou adicione manualmente em `repositories` no `composer.json` da loja:
+Or add the repository manually under `repositories` in your store's `composer.json`:
 
 ```json
 { "type": "vcs", "url": "https://github.com/LuizSantos22/ultradev-orderpurge" }
@@ -53,39 +53,42 @@ modman clone https://github.com/LuizSantos22/ultradev-orderpurge
 php n98-magerun.phar cache:flush
 ```
 
-## Uso
-
-1. Acesse **Vendas → Excluir Pedidos (UltraDev)**.
-2. Cole o(s) número(s) do pedido (`increment_id`), por exemplo: `ULT00000552, ULT00000553`.
-3. Clique em **Simular** para conferir o que será removido.
-4. Marque a caixa de confirmação e clique em **Excluir**.
-
-## Permissões
-
-O acesso exige **acesso total** (recurso `all`) e a permissão **Vendas → Excluir Pedidos (UltraDev)** marcada na função do usuário, em **Sistema → Permissões → Funções**. Usuários de funções parciais recebem "acesso negado", mesmo com a caixa marcada.
-
-## O que é removido
-
-| Grupo | Tabelas (sem prefixo) |
-|---|---|
-| Faturas | `sales_flat_invoice`, `_item`, `_comment`, `_grid` |
-| Envios | `sales_flat_shipment`, `_item`, `_track`, `_comment`, `_grid` |
-| Reembolsos | `sales_flat_creditmemo`, `_item`, `_comment`, `_grid` |
-| Downloadáveis | `downloadable_link_purchased`, `_item` |
-| Pedido | `sales_flat_order`, `_item`, `_payment`, `_address`, `_status_history`, `_grid` |
-| Impostos e transações | `sales_order_tax`, `sales_order_tax_item`, `sales_payment_transaction` |
-| Carrinho (quote) | `sales_flat_quote`, `_item`, `_item_option`, `_address`, `_address_item`, `_shipping_rate`, `_payment` |
-
-## Observações
+## Usage
 
 > [!NOTE]
-> O estoque **não** é devolvido. Se o pedido já havia baixado o estoque, ajuste a quantidade do produto manualmente no admin.
+> The admin interface is in Brazilian Portuguese. English equivalents are shown in parentheses.
 
-- O módulo **não** altera clientes (`customer_entity*`), assinantes de newsletter nem o e-mail do cliente.
-- Se o pedido não existir, nada é apagado e ele aparece como "Não encontrado".
-- Após excluir, limpe o cache: `php n98-magerun.phar cache:flush`.
+1. Go to **Sales → Excluir Pedidos (UltraDev)** (*Delete Orders*).
+2. Paste the order number(s) (`increment_id`), for example: `ULT00000552, ULT00000553`.
+3. Click **Simular** (*Simulate*) to review what will be removed.
+4. Tick the confirmation checkbox and click **Excluir** (*Delete*).
 
-## Estrutura
+## Permissions
+
+Access requires **full access** (the `all` resource) and the **Sales → Excluir Pedidos (UltraDev)** permission ticked on the user's role, under **System → Permissions → Roles**. Users with partial roles get "access denied", even if the box is ticked.
+
+## What gets removed
+
+| Group | Tables (without prefix) |
+|---|---|
+| Invoices | `sales_flat_invoice`, `_item`, `_comment`, `_grid` |
+| Shipments | `sales_flat_shipment`, `_item`, `_track`, `_comment`, `_grid` |
+| Credit memos | `sales_flat_creditmemo`, `_item`, `_comment`, `_grid` |
+| Downloadables | `downloadable_link_purchased`, `_item` |
+| Order | `sales_flat_order`, `_item`, `_payment`, `_address`, `_status_history`, `_grid` |
+| Taxes and transactions | `sales_order_tax`, `sales_order_tax_item`, `sales_payment_transaction` |
+| Quote (cart) | `sales_flat_quote`, `_item`, `_item_option`, `_address`, `_address_item`, `_shipping_rate`, `_payment` |
+
+## Notes
+
+> [!NOTE]
+> Stock is **not** restored. If the order had already decremented stock, adjust the product quantity manually in the admin.
+
+- The module does **not** touch customers (`customer_entity*`), newsletter subscribers or customer emails.
+- If an order does not exist, nothing is deleted and it is reported as "Não encontrado" (*Not found*).
+- After deleting, flush the cache: `php n98-magerun.phar cache:flush`.
+
+## Structure
 
 ```
 app/
@@ -100,6 +103,6 @@ app/
         └── config.xml
 ```
 
-## Licença
+## License
 
 [MIT](https://opensource.org/licenses/MIT)
