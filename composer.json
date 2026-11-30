@@ -1,0 +1,24 @@
+{
+    "name": "ultradev/orderpurge-openmage",
+    "description": "Exclusão definitiva de pedidos (e carrinho associado) pelo número, em lote, direto no admin do OpenMage 20.x",
+    "type": "magento-module",
+    "version": "1.0.0",
+    "license": "MIT",
+    "authors": [
+        {
+            "name": "UltraDev",
+            "email": "contato@ultradev.com.br",
+            "homepage": "https://ultradev.com.br"
+        }
+    ],
+    "require": {
+        "php": ">=8.1",
+        "magento-hackathon/magento-composer-installer": "*"
+    },
+    "extra": {
+        "magento-root-dir": "../../",
+        "magento-deploystrategy": "copy",
+        "auto-append-gitignore": true
+    },
+    "keywords": ["openmage", "magento", "pedidos", "orders", "purge", "ultradev"]
+}
