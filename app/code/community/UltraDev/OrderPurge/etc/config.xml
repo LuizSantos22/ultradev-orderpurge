@@ -1,0 +1,38 @@
+<?xml version="1.0"?>
+<config>
+    <modules>
+        <UltraDev_OrderPurge>
+            <version>1.0.0</version>
+        </UltraDev_OrderPurge>
+    </modules>
+
+    <global>
+        <models>
+            <ultradev_orderpurge>
+                <class>UltraDev_OrderPurge_Model</class>
+            </ultradev_orderpurge>
+        </models>
+        <blocks>
+            <ultradev_orderpurge>
+                <class>UltraDev_OrderPurge_Block</class>
+            </ultradev_orderpurge>
+        </blocks>
+        <helpers>
+            <ultradev_orderpurge>
+                <class>UltraDev_OrderPurge_Helper</class>
+            </ultradev_orderpurge>
+        </helpers>
+    </global>
+
+    <admin>
+        <routers>
+            <adminhtml>
+                <args>
+                    <modules>
+                        <ultradev_orderpurge after="Mage_Adminhtml">UltraDev_OrderPurge_Adminhtml</ultradev_orderpurge>
+                    </modules>
+                </args>
+            </adminhtml>
+        </routers>
+    </admin>
+</config>
